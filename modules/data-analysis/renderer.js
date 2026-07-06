@@ -665,5 +665,13 @@ function goPrev(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+/* Expose key functions on window so progress.js and the theme bridge can call them */
+window.renderApp = renderApp;
+window.totalAnswered = totalAnswered;
+window.totalCorrect = totalCorrect;
+window.mainDone = mainDone;
+window.conceptStats = conceptStats;
+window.estimatedScore = estimatedScore;
+
 if(window.DAProgress) DAProgress.restore();
 renderApp();

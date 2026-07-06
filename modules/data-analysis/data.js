@@ -1369,3 +1369,13 @@ const CONCEPT_ADVICE = {
   "Range & Spread":"Re-derive IQR (Q3 − Q1) and Tukey's fences on the Case 9 data, and memorize the SD transformation rules (shift: unchanged; scale by k: ×|k|) plus the normal-curve band percentages.",
   "Word Problems":"Translate sentences into equations before computing — write the relationship first, numbers second. Redo growth/doubling problems by listing checkpoint values."
 };
+
+/* Expose on window so the host app (getDAStats, stats tabs) can access these
+   via window.CASES etc. — `const` at top-level does NOT create window props. */
+window.CASES = CASES;
+window.BONUS = BONUS;
+window.TOTAL_Q = TOTAL_Q;
+window.ALL_CONCEPTS = ALL_CONCEPTS;
+window.CONCEPT_ADVICE = CONCEPT_ADVICE;
+window.COLORS = COLORS;
+

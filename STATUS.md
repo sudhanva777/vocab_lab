@@ -1,10 +1,47 @@
 # VocabLab — Build Status
 
-**Last updated:** 2026-07-06 (Advanced Quant + Logic modules added)
+**Last updated:** 2026-07-06 (Wiring audit — three critical bugs fixed)
 **Location:** `D:\vocab`
-**What it is:** A fully offline GRE prep platform — the original **VocabLab** (1006 words, 10 levels, quizzes, games, spaced revision, 10 reading passages, canvas stats) **plus** an **Advanced GRE Quant Mastery** module and a **GRE Logical Reasoning — Syllogisms** module. Pure HTML/CSS/vanilla JS, LocalStorage only, no build step, no frameworks. Deployable as-is to GitHub Pages or Vercel.
+**What it is:** A fully offline GRE prep platform — the original **VocabLab** (1006 words, 10 levels, quizzes, games, spaced revision, 10 reading passages, canvas stats) **plus** an **Advanced GRE Quant Mastery** module, a **GRE Logical Reasoning — Syllogisms** module, and a **GRE Data Analysis Mastery Lab** (14 case studies, 116 questions + 20 challenge). Pure HTML/CSS/vanilla JS, LocalStorage only, no build step, no frameworks. Deployable as-is to GitHub Pages or Vercel.
 
 ---
+
+## 🔧 Wiring Audit & Critical Bug Fixes (2026-07-06)
+
+Three critical wiring bugs were found and fixed:
+
+### Bug 1: Script load order crash (critical — app won't boot)
+**`quant.js` loaded AFTER `app.js`**, but `app.js:696` calls `renderDashboard()` at boot,
+which at line 46 calls `quantMastery()` — a function defined in `quant.js` that hadn't
+loaded yet → **`ReferenceError` on every page load**.
+
+**Fix:** Moved `quant.js` before `app.js` in `index.html` script tags.
+
+### Bug 2: `const` declarations not accessible via `window.*` (silent data failure)
+`data.js` declares `CASES`, `BONUS`, `TOTAL_Q`, `ALL_CONCEPTS`, `CONCEPT_ADVICE` with
+`const`. JavaScript `const`/`let` at top-level script scope create global *lexical*
+bindings but **do NOT** add properties to `window`. The main app's `getDAStats()` in
+`storage.js` checks `window.CASES`, `window.TOTAL_Q`, `window.BONUS` — all returned
+`undefined`, so the dashboard showed 0/116 answered with empty case breakdowns, and the
+Stats → Data Analysis tab had no data.
+
+**Fix:** Added explicit `window.CASES = CASES; window.BONUS = BONUS;` (etc.) at the
+end of `modules/data-analysis/data.js`.
+
+### Bug 3: `renderApp` not exposed on `window` (theme sync fails)
+`progress.js:73` calls `window.renderApp` to re-render the DA module when the host app
+pushes a theme change. But `renderApp` was declared as a plain `function` in `renderer.js`
+(same `const` vs `window` issue) → theme changes sent from the sidebar toggle never
+re-rendered the iframe.
+
+**Fix:** Added `window.renderApp = renderApp;` (plus `totalAnswered`, `totalCorrect`,
+`mainDone`, `conceptStats`, `estimatedScore`) in `renderer.js` before the boot call.
+
+### Cache versioning
+All `?v=N` query strings bumped from mixed v4/v5/v6 to unified **v=7**.
+
+---
+
 
 ## 🧮 Advanced Quant Mastery + Syllogisms (2026-07-06)
 
