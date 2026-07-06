@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GRE Vocabulary Learning Lab — master 1000 high-frequency GRE, IELTS & TOEFL words with quizzes, games, reading passages and spaced revision. 100% offline.">
+<title>GRE Vocabulary Learning Lab · 1000 Words · 10 Levels</title>
+
+<!-- Typography: Inter (UI) + JetBrains Mono (numeric). Icons: Lucide, bundled locally (offline). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css?v=6">
+</head>
+<body data-theme="dark">
+
+<!-- ======================== sidebar navigation ======================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-badge"><i class="fa-solid fa-book-open"></i></div>
+    <div class="brand-text">
+      <span class="brand-name">Vocab<b>Lab</b></span>
+      <span class="brand-sub">GRE · IELTS · TOEFL</span>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <button class="nav-item" data-route="dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></button>
+    <button class="nav-item" data-route="levels"><i class="fa-solid fa-layer-group"></i><span>Levels</span></button>
+    <button class="nav-item" data-route="srs"><i class="fa-solid fa-clock-rotate-left"></i><span>Today's Revision</span><span class="nav-pill" id="srsCount">0</span></button>
+    <button class="nav-item" data-route="review"><i class="fa-solid fa-heart-crack"></i><span>Review</span></button>
+    <button class="nav-item" data-route="games"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
+    <button class="nav-item" data-route="stats"><i class="fa-solid fa-chart-line"></i><span>Statistics</span></button>
+
+    <div class="nav-sep">Quant &amp; Logic</div>
+    <button class="nav-item" data-route="quant"><i data-lucide="sigma"></i><span>Quant Mastery</span></button>
+    <button class="nav-item" data-route="data-analysis"><i data-lucide="bar-chart-3"></i><span>Data Analysis</span></button>
+    <button class="nav-item" data-route="syllogism"><i data-lucide="git-branch"></i><span>Syllogisms</span></button>
+  </nav>
+
+  <div class="sidebar-foot">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark / light mode">
+      <i class="fa-solid fa-moon"></i><span>Theme</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ======================== main column ======================== -->
+<div class="main">
+
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+
+    <div class="search-wrap" id="searchWrap">
+      <i class="fa-solid fa-magnifying-glass search-ico"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search any of the 1000 words…  ( press / )" autocomplete="off" aria-label="Search words">
+      <div class="search-drop" id="searchDrop" role="listbox"></div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="streak-chip" id="streakChip" title="Study streak"><i class="fa-solid fa-fire"></i><b id="streakNum">0</b></div>
+      <div class="goal-chip" id="goalChip" title="Today's progress toward goal"></div>
+    </div>
+  </header>
+
+  <!-- every screen renders inside #view -->
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="foot">Built for daily practice · works fully offline · progress saved in your browser</footer>
+</div>
+
+<!-- toast notifications -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ======================== icon library (local, offline) ======================== -->
+<script src="js/lib/lucide.min.js?v=4"></script>
+<script src="js/icons.js?v=5"></script>
+
+<!-- ======================== data (10 levels × 100 words) ======================== -->
+<script src="js/data/schema.js?v=4"></script>
+<script src="js/data/words-01.js?v=4"></script>
+<script src="js/data/words-02.js?v=4"></script>
+<script src="js/data/words-03.js?v=4"></script>
+<script src="js/data/words-04.js?v=4"></script>
+<script src="js/data/words-05.js?v=4"></script>
+<script src="js/data/words-06.js?v=4"></script>
+<script src="js/data/words-07.js?v=4"></script>
+<script src="js/data/words-08.js?v=4"></script>
+<script src="js/data/words-09.js?v=4"></script>
+<script src="js/data/words-10.js?v=4"></script>
+<script src="js/data/passages.js?v=4"></script>
+
+<!-- ======================== advanced quant + logic content ======================== -->
+<script src="js/data/quant-schema.js?v=6"></script>
+<script src="js/data/quant-settheory.js?v=6"></script>
+<script src="js/data/quant-tables.js?v=6"></script>
+<script src="js/data/quant-permcomb.js?v=6"></script>
+<script src="js/data/quant-wordproblems.js?v=6"></script>
+<script src="js/data/syllogisms.js?v=6"></script>
+<script src="modules/data-analysis/data.js?v=6"></script>
+
+<!-- ======================== application ======================== -->
+<script src="js/storage.js?v=4"></script>
+<script src="js/generators.js?v=4"></script>
+<script src="js/learn.js?v=4"></script>
+<script src="js/practice.js?v=6"></script>
+<script src="js/games.js?v=4"></script>
+<script src="js/app.js?v=6"></script>
+<script src="js/quant.js?v=6"></script>
+</body>
+</html>
